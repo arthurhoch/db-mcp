@@ -11,6 +11,8 @@
 [![DB MCP on Glama](https://glama.ai/mcp/servers/arthurhoch/db-mcp/badges/score.svg)](https://glama.ai/mcp/servers/arthurhoch/db-mcp)
 [![DB MCP on mcprush](https://mcprush.com/badge/arthurhoch-db-mcp/score.svg)](https://mcprush.com/to/arthurhoch-db-mcp?ref=badge)
 
+[View on the MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.arthurhoch%2Fdb-mcp)
+
 DB MCP lets your MCP client run SQL against databases you configure locally.
 It supports reads and writes on Oracle, PostgreSQL, MySQL and SQLite. SQL Server
 supports reads only. Each connection has an ID and an access mode in its own TOML file.
