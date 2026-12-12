@@ -12,3 +12,7 @@
 | [Skills](skills.md) | Instruções de desenvolvimento e suas origens. |
 
 Para compilar e conectar um cliente, consulte o [README](../README.md).
+
+## Apoio ao projeto
+
+Se esta ferramenta é útil para você, pode apoiar o desenvolvimento de forma voluntária pelo [Buy Me a Coffee](https://buymeacoffee.com/arthurhoch).
