@@ -3,14 +3,18 @@ updates:
   - package-ecosystem: cargo
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: daily
       time: "09:00"
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 5
+    allow:
+      - dependency-type: all
     groups:
       rust-dependencies:
         update-types: [minor, patch]
+      rust-security:
+        applies-to: security-updates
+        patterns: ["*"]
     commit-message:
       prefix: deps
   - package-ecosystem: github-actions

@@ -6,9 +6,12 @@ Oracle and SQLite. Linux x64 tests SQL Server 2022. CI artifacts are available
 for 14 days from the workflow run.
 
 Security checks include RustSec dependency auditing, CodeQL for Rust and Actions,
-workflow linting and dependency review on pull requests. Dependabot checks Cargo
-and Actions weekly; the security workflow also runs daily. Actions are pinned to
-commit hashes, and release publishing has its own write permissions.
+workflow linting and dependency review on pull requests. Dependabot checks direct
+and transitive Cargo dependencies each weekday and Actions weekly. It groups
+Cargo security updates separately from routine updates. The security workflow
+runs daily on the default branch, so fix lockfile audit failures there before
+retrying blocked pull requests. Actions are pinned to commit hashes, and release
+publishing has its own write permissions.
 
 ## Publish a version
 
