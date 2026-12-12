@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.7
+
+- Update `serde_json` to 1.0.157 for RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659.
+- Replace yanked Serde and `pin-project-lite` versions in the lockfile.
+- Update the MCP SDK to 3.12.1.
+
 ## 0.2.6
 
 - Set the PostgreSQL search path and statement timeout in one query when a default schema is configured.
