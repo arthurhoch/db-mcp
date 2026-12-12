@@ -121,3 +121,7 @@ The example creates `.runtime/demo` on its first run. To create another copy,
 pass a new directory after `--example create_demo --`.
 
 [Documentation](https://github.com/arthurhoch/db-mcp/tree/main/docs) · [Privacy policy](PRIVACY.md)
+
+## Support the project
+
+If you find this project useful, you can support its development on [Buy Me a Coffee](https://buymeacoffee.com/arthurhoch).
