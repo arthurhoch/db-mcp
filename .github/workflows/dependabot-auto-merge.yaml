@@ -1,0 +1,44 @@
+name: Dependabot Cargo auto-merge
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions: {}
+
+jobs:
+  enable:
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'dependabot/cargo/') &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # The write token is used only with GitHub APIs. Never check out the PR here.
+      - name: Enable squash auto-merge for Cargo updates
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          eligible=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --json autoMergeRequest,headRefOid,state \
+            --jq '.state == "OPEN" and .autoMergeRequest == null and .headRefOid == env.PR_HEAD')
+          if [[ "$eligible" != true ]]; then
+            exit 0
+          fi
+
+          cargo_only=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" |
+            jq 'add | length > 0 and all(.[]; .status == "modified" and
+              (.filename == "Cargo.toml" or .filename == "Cargo.lock"))')
+          if [[ "$cargo_only" == true ]]; then
+            gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --auto --squash \
+              --match-head-commit "$PR_HEAD"
+          fi
