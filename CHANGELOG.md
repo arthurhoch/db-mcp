@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.8
+
+- Refresh the MCP SDK, Tokio and transitive Cargo dependencies.
+- Enable squash auto-merge for Dependabot Cargo updates after required checks pass.
+- Add the optional Buy Me a Coffee link to the repository and its documentation.
+
 ## 0.2.7
 
 - Update `serde_json` to 1.0.157 for RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659.
