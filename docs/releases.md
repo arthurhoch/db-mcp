@@ -13,15 +13,15 @@ runs daily on the default branch, so fix lockfile audit failures there before
 retrying blocked pull requests. Actions are pinned to commit hashes, and release
 publishing has its own write permissions.
 
-GitHub enables squash auto-merge for Dependabot Cargo pull requests that change
-only `Cargo.toml` or `Cargo.lock`. The branch must be current and pass the
-required CI, dependency review and CodeQL checks before GitHub merges it.
+After CI succeeds, GitHub enables squash auto-merge for Dependabot Cargo pull
+requests that change only `Cargo.toml` or `Cargo.lock`. The branch must be
+current and pass dependency review and CodeQL before GitHub merges it.
 Review GitHub Actions updates manually.
 
 ## Publish a version
 
 Update `Cargo.toml`, `Cargo.lock` and `CHANGELOG.md` in a pull request. Merge after
-CI passes, then tag that commit:
+CI passes, then tag the tested `main` commit to publish:
 
 ```sh
 git switch main

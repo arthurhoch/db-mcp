@@ -1,19 +1,19 @@
 name: Dependabot Cargo auto-merge
 
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: ['dependabot/cargo/**']
 
 permissions: {}
 
 jobs:
   enable:
     if: >-
-      github.event.pull_request.user.login == 'dependabot[bot]' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      startsWith(github.event.pull_request.head.ref, 'dependabot/cargo/') &&
-      !github.event.pull_request.draft
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -25,20 +25,21 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_HEAD: ${{ github.event.workflow_run.head_sha }}
         run: |
-          eligible=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
-            --json autoMergeRequest,headRefOid,state \
-            --jq '.state == "OPEN" and .autoMergeRequest == null and .headRefOid == env.PR_HEAD')
-          if [[ "$eligible" != true ]]; then
+          pr_number=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$RUN_BRANCH" -f state=open \
+            --jq '.[] | select(.user.login == "dependabot[bot]" and (.draft | not)
+              and .auto_merge == null and .head.sha == env.RUN_HEAD) | .number')
+          if [[ -z "$pr_number" ]]; then
             exit 0
           fi
 
-          cargo_only=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" |
+          cargo_only=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$pr_number/files" |
             jq 'add | length > 0 and all(.[]; .status == "modified" and
               (.filename == "Cargo.toml" or .filename == "Cargo.lock"))')
           if [[ "$cargo_only" == true ]]; then
-            gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --auto --squash \
-              --match-head-commit "$PR_HEAD"
+            gh pr merge "$pr_number" --repo "$GITHUB_REPOSITORY" --auto --squash \
+              --match-head-commit "$RUN_HEAD"
           fi
