@@ -14,7 +14,7 @@ bigdecimal = "0.4"
 chrono = { version = "0.4", features = ["serde"] }
 clap = { version = "4", features = ["derive"] }
 futures-util = "0.3"
-oracledb = "=26.0.0-beta.6"
+oracledb = "=26.0.0-beta.7"
 percent-encoding = "2"
 rmcp = { version = "3.10.0", features = ["server", "transport-io"] }
 schemars = "1"
